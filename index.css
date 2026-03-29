@@ -1,0 +1,110 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    padding-top: 60px;
+    background: #000;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    padding: 0 20px;
+    background: linear-gradient(to top, #bf040d 10%, black);
+    z-index: 1000;
+}
+
+nav img {
+    height: 40px;
+    width: auto;
+}
+
+.buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.switchButton,
+.playButton {
+    padding: 8px 16px;
+    background: transparent;
+    border: 4px solid black;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.switchButton:hover,
+.playButton:hover {
+    background: black;
+    color: red;
+}
+
+.container {
+    position: relative;
+    background: #000;
+    overflow: hidden;
+}
+
+.container img {
+    max-height: calc(100vh - 60px);
+    height: auto;
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+    pointer-events: none;
+    transition: clip-path 0.2s ease-out, filter 0.3s ease;
+}
+
+.container {
+    position: relative;
+}
+
+.arthur {
+    position: relative;
+    z-index: 1;
+}
+
+.john {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    clip-path: circle(var(--size, 15%) at var(--x, -100%) var(--y, -100%));
+}
+
+.container.swapped .john {
+    position: relative;
+    z-index: 1;
+    clip-path: none;
+}
+
+.container.swapped .arthur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    clip-path: circle(var(--size, 15%) at var(--x, -100%) var(--y, -100%));
+}
+
+.container:active img {
+    filter: grayscale(100%);
+}
+
+.container:active .arthur[style*="--x"],
+.container:active .john[style*="--x"] {
+    filter: grayscale(0%);
+    z-index: 3;
+}
